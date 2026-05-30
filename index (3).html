@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Limpio & Luminoso</title>
+  <meta name="description" content="Ropa original en Cali, Colombia. Tenis, camisas, bermudas y más. By: Joan Manuel."/>
+  <meta name="theme-color" content="#1a4fa0"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Limpio & Luminoso"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="apple-touch-icon" href="logo.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #111;
+      --white: #fafaf8;
+      --gray: #888;
+      --light: #f0f4fa;
+      --border: #d0daea;
+      --blue: #1a4fa0;
+      --blue-dark: #123580;
+      --blue-light: #e6edf8;
+      --red: #c0251a;
+      --whatsapp: #25d366;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Jost', sans-serif; background: var(--white); color: var(--black); }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.8rem 3rem;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo img { height: 56px; width: auto; display: block; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--blue); }
+    .cart-btn {
+      position: relative; background: none; border: 1px solid var(--blue);
+      color: var(--blue); padding: 8px 18px; font-family: 'Jost', sans-serif; font-size: 12px;
+      letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+      border-radius: 2px; transition: background 0.2s;
+    }
+    .cart-btn:hover { background: var(--blue-light); }
+    .cart-count {
+      position: absolute; top: -8px; right: -8px;
+      background: var(--red); color: var(--white);
+      font-size: 10px; width: 18px; height: 18px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      display: none;
+    }
+
+    .hero {
+      min-height: 88vh;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+      padding: 0 3rem; gap: 4rem;
+    }
+    .hero-text { max-width: 520px; }
+    .hero-tag { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--blue); margin-bottom: 1.5rem; font-weight: 500; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: 64px; font-weight: 300; line-height: 1.05; margin-bottom: 1.5rem; }
+    .hero h1 em { font-style: italic; font-weight: 600; color: var(--blue); }
+    .hero p { font-size: 15px; font-weight: 300; line-height: 1.9; color: var(--gray); margin-bottom: 2.5rem; max-width: 420px; }
+    .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-dark { background: var(--blue); color: var(--white); border: none; padding: 14px 36px; font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: background 0.2s; text-decoration: none; display: inline-block; }
+    .btn-dark:hover { background: var(--blue-dark); }
+    .btn-light { background: transparent; color: var(--blue); border: 1px solid var(--blue); padding: 14px 36px; font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: background 0.2s; text-decoration: none; display: inline-block; }
+    .btn-light:hover { background: var(--blue-light); }
+    .hero-visual {
+      height: 520px; background: var(--blue-light);
+      border-radius: 4px; display: flex; align-items: center; justify-content: center;
+    }
+    .hero-visual img { max-height: 380px; max-width: 100%; object-fit: contain; padding: 2rem; }
+
+    .strip { background: var(--blue); color: var(--white); padding: 14px 3rem; display: flex; gap: 3rem; justify-content: center; overflow: hidden; }
+    .strip span { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; }
+    .strip .dot { opacity: 0.4; }
+
+    section { padding: 5rem 3rem; }
+    .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+    .section-label { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.5rem; font-weight: 500; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; }
+
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; }
+    .product-card { border: 1px solid var(--border); border-radius: 4px; overflow: hidden; transition: border-color 0.25s, transform 0.25s; background: var(--white); }
+    .product-card:hover { border-color: var(--blue); transform: translateY(-3px); }
+    .product-img { height: 240px; background: var(--blue-light); display: flex; align-items: center; justify-content: center; font-size: 72px; }
+    .product-info { padding: 1.25rem; }
+    .product-cat { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; font-weight: 500; }
+    .product-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; margin-bottom: 6px; }
+    .product-desc { font-size: 12px; color: var(--gray); line-height: 1.6; margin-bottom: 14px; }
+    .product-footer { display: flex; justify-content: space-between; align-items: center; }
+    .product-price { font-size: 15px; font-weight: 500; color: var(--blue-dark); }
+    .add-btn { background: var(--blue); color: var(--white); border: none; padding: 8px 16px; font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: background 0.2s; }
+    .add-btn:hover { background: var(--blue-dark); }
+
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .feature { padding: 2rem 1.5rem; border: 1px solid var(--border); border-radius: 4px; background: var(--white); }
+    .feature-icon { font-size: 22px; margin-bottom: 1rem; color: var(--blue); }
+    .feature-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    .feature-desc { font-size: 13px; color: var(--gray); line-height: 1.7; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-img { height: 400px; background: var(--blue-light); border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+    .about-img img { max-height: 300px; max-width: 100%; object-fit: contain; padding: 2rem; }
+    .about h2 { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 300; line-height: 1.2; margin-bottom: 1.5rem; }
+    .about p { font-size: 14px; color: var(--gray); line-height: 1.9; margin-bottom: 1rem; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+    .contact h2 { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 300; margin-bottom: 1rem; }
+    .contact p { font-size: 14px; color: var(--gray); line-height: 1.9; margin-bottom: 2rem; }
+    .whatsapp-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--whatsapp); color: #fff; text-decoration: none; padding: 14px 28px; border-radius: 2px; font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: opacity 0.2s; }
+    .whatsapp-btn:hover { opacity: 0.85; }
+    .info-list { list-style: none; }
+    .info-list li { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .info-list li span:first-child { color: var(--blue); min-width: 90px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+
+    footer { background: var(--blue-dark); color: var(--white); padding: 2.5rem 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-logo img { height: 44px; width: auto; filter: brightness(0) invert(1); }
+    .footer-text { font-size: 12px; color: rgba(255,255,255,0.55); }
+
+    .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 200; display: none; }
+    .cart-overlay.open { display: block; }
+    .cart-panel { position: fixed; right: 0; top: 0; bottom: 0; width: 400px; max-width: 95vw; background: var(--white); z-index: 201; padding: 2rem; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.3s ease; }
+    .cart-panel.open { transform: translateX(0); }
+    .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    .cart-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; }
+    .close-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--gray); line-height: 1; }
+    .close-btn:hover { color: var(--black); }
+    .cart-items { flex: 1; overflow-y: auto; }
+    .cart-item { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border); align-items: center; }
+    .cart-item-emoji { font-size: 32px; width: 56px; height: 56px; background: var(--blue-light); border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .cart-item-price { font-size: 13px; color: var(--gray); }
+    .cart-item-remove { background: none; border: none; color: var(--gray); cursor: pointer; font-size: 18px; padding: 4px; }
+    .cart-item-remove:hover { color: var(--red); }
+    .cart-empty { text-align: center; padding: 3rem 1rem; color: var(--gray); }
+    .cart-empty .big { font-size: 48px; margin-bottom: 1rem; }
+    .cart-footer { padding-top: 1.5rem; border-top: 1px solid var(--border); margin-top: auto; }
+    .cart-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 500; margin-bottom: 1.5rem; }
+    .checkout-btn { width: 100%; padding: 15px; background: var(--whatsapp); color: #fff; border: none; font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: opacity 0.2s; }
+    .checkout-btn:hover { opacity: 0.85; }
+
+    .wa-float { position: fixed; bottom: 2rem; right: 2rem; z-index: 150; background: var(--whatsapp); color: #fff; border: none; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 20px rgba(37,211,102,0.4); text-decoration: none; transition: transform 0.2s; }
+    .wa-float:hover { transform: scale(1.1); }
+
+    .menu-btn { display: none; background: none; border: none; cursor: pointer; padding: 4px; flex-direction: column; gap: 5px; }
+    .menu-btn span { display: block; width: 22px; height: 2px; background: var(--black); border-radius: 2px; }
+    .mobile-menu { display: none; position: fixed; inset: 0; background: var(--white); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 28px; font-family: 'Cormorant Garamond', serif; color: var(--black); text-decoration: none; font-weight: 300; }
+    .mobile-menu a:hover { color: var(--blue); }
+    .mobile-menu-close { position: absolute; top: 1.2rem; right: 1.2rem; background: none; border: none; font-size: 32px; cursor: pointer; color: var(--gray); }
+    @media (max-width: 768px) { .menu-btn { display: flex; } }
+
+    /* Size selector */
+    .size-selector { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .size-btn {
+      min-width: 34px; height: 32px; padding: 0 8px;
+      border: 1px solid var(--border); background: var(--white);
+      font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 500;
+      cursor: pointer; border-radius: 2px; transition: all 0.2s; color: var(--black);
+    }
+    .size-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .size-btn.selected { background: var(--blue); border-color: var(--blue); color: var(--white); }
+    .size-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); margin-bottom: 6px; font-weight: 500; }
+
+    /* Category filters */
+    .category-filters {
+      display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2.5rem;
+    }
+    .cat-btn {
+      padding: 8px 20px; border: 1px solid var(--border); background: var(--white);
+      color: var(--gray); font-family: 'Jost', sans-serif; font-size: 11px;
+      letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer;
+      border-radius: 2px; transition: all 0.2s;
+    }
+    .cat-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .cat-btn.active { background: var(--blue); border-color: var(--blue); color: var(--white); }
+    .cat-count { font-size: 10px; opacity: 0.7; margin-left: 4px; }
+
+    /* ── POPUP JUNIO ── */
+    .popup-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      z-index: 400; display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .popup-box {
+      position: relative; max-width: 460px; width: 100%;
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+    .popup-img { width: 100%; display: block; }
+    .popup-body {
+      background: #1a6fe8; padding: 1.5rem 2rem 2rem;
+      text-align: center; color: #fff;
+    }
+    .popup-body p {
+      font-size: 15px; line-height: 1.7; margin-bottom: 1.4rem;
+      font-weight: 300; opacity: 0.95;
+    }
+    .popup-body strong { font-weight: 700; font-size: 17px; }
+    .popup-cta {
+      display: inline-block; background: #fff; color: #1a4fa0;
+      font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 13px 32px; border-radius: 50px; border: none; cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .popup-cta:hover { transform: scale(1.04); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+    .popup-close {
+      position: absolute; top: 10px; right: 14px;
+      background: rgba(0,0,0,0.35); border: none; color: #fff;
+      width: 30px; height: 30px; border-radius: 50%;
+      font-size: 18px; line-height: 1; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .popup-close:hover { background: rgba(0,0,0,0.6); }
+
+    /* ── ADMIN ── */
+    .admin-fab {
+      position: fixed; bottom: 2rem; left: 2rem; z-index: 150;
+      background: var(--blue-dark); color: #fff; border: none;
+      width: 46px; height: 46px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 4px 16px rgba(26,79,160,0.35);
+      font-size: 18px; transition: transform 0.2s;
+    }
+    .admin-fab:hover { transform: scale(1.1); }
+
+    .admin-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 300; display: none; }
+    .admin-overlay.open { display: block; }
+
+    .admin-panel {
+      position: fixed; left: 0; top: 0; bottom: 0; width: 420px; max-width: 96vw;
+      background: var(--white); z-index: 301; padding: 0;
+      display: flex; flex-direction: column;
+      transform: translateX(-110%); transition: transform 0.3s ease;
+    }
+    .admin-panel.open { transform: translateX(0); }
+
+    .admin-login {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 2.5rem;
+    }
+    .admin-login h2 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; margin-bottom: 0.4rem; }
+    .admin-login p { font-size: 12px; color: var(--gray); margin-bottom: 2rem; letter-spacing: 0.08em; }
+    .admin-field { width: 100%; margin-bottom: 1rem; }
+    .admin-field label { display: block; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); margin-bottom: 6px; font-weight: 500; }
+    .admin-field input {
+      width: 100%; padding: 10px 14px; border: 1px solid var(--border);
+      font-family: 'Jost', sans-serif; font-size: 14px; border-radius: 2px;
+      outline: none; transition: border-color 0.2s;
+    }
+    .admin-field input:focus { border-color: var(--blue); }
+    .admin-login-btn {
+      width: 100%; padding: 13px; background: var(--blue); color: #fff;
+      border: none; font-family: 'Jost', sans-serif; font-size: 12px;
+      font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+      cursor: pointer; border-radius: 2px; margin-top: 0.5rem; transition: background 0.2s;
+    }
+    .admin-login-btn:hover { background: var(--blue-dark); }
+    .admin-error { color: var(--red); font-size: 12px; margin-top: 0.75rem; display: none; text-align: center; }
+
+    .admin-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    .admin-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border);
+      background: var(--blue-dark); color: #fff;
+    }
+    .admin-head h2 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; }
+    .admin-head-actions { display: flex; gap: 0.6rem; align-items: center; }
+    .admin-logout-btn {
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+      color: #fff; padding: 5px 12px; font-size: 10px; letter-spacing: 0.1em;
+      text-transform: uppercase; cursor: pointer; border-radius: 2px; font-family: 'Jost', sans-serif;
+    }
+    .admin-close-btn { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; line-height: 1; }
+
+    .admin-discount-bar {
+      padding: 0.9rem 1.5rem; background: #fff8e1; border-bottom: 1px solid #ffe082;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .admin-discount-bar span { font-size: 12px; color: #7a5c00; font-weight: 500; }
+    .toggle-switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background: #ccc; border-radius: 24px; transition: 0.3s;
+    }
+    .toggle-slider:before {
+      position: absolute; content: ""; height: 18px; width: 18px;
+      left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.3s;
+    }
+    .toggle-switch input:checked + .toggle-slider { background: #25a244; }
+    .toggle-switch input:checked + .toggle-slider:before { transform: translateX(20px); }
+
+    .admin-products-list { flex: 1; overflow-y: auto; padding: 1rem 1.5rem; }
+    .admin-product-row {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.85rem 0; border-bottom: 1px solid var(--border);
+    }
+    .admin-product-row:last-child { border-bottom: none; }
+    .admin-prod-img {
+      width: 52px; height: 52px; border-radius: 4px; object-fit: cover;
+      background: var(--blue-light); flex-shrink: 0;
+    }
+    .admin-prod-info { flex: 1; min-width: 0; }
+    .admin-prod-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .admin-prod-price { font-size: 11px; color: var(--gray); margin-top: 2px; }
+    .avail-toggle { display: flex; align-items: center; gap: 6px; }
+    .avail-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); }
+    .avail-label.on { color: #25a244; }
+    .avail-label.off { color: var(--red); }
+
+    /* Badge agotado en tarjeta */
+    .product-card.soldout { opacity: 0.55; pointer-events: none; position: relative; }
+    .soldout-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: var(--red); color: #fff;
+      font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 2px; font-weight: 600; z-index: 2;
+    }
+
+    /* Badge descuento */
+    .discount-badge {
+      display: inline-block; background: #e8f5e9; color: #25a244;
+      font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 2px 7px; border-radius: 2px; font-weight: 600; margin-left: 6px;
+    }
+    .price-original { text-decoration: line-through; color: var(--gray); font-size: 12px; margin-right: 4px; }
+
+    @media (max-width: 768px) {
+      /* Nav */
+      nav { padding: 0.8rem 1.2rem; }
+      .nav-links { display: none; }
+      .logo img { height: 44px; }
+      .cart-btn { padding: 7px 14px; font-size: 11px; }
+
+      /* Hero */
+      .hero { grid-template-columns: 1fr; padding: 2.5rem 1.2rem; min-height: auto; gap: 1.5rem; }
+      .hero-text { max-width: 100%; }
+      .hero h1 { font-size: 38px; }
+      .hero p { font-size: 14px; }
+      .hero-visual { height: 220px; }
+      .btn-row { flex-direction: column; }
+      .btn-dark, .btn-light { text-align: center; padding: 13px 24px; }
+
+      /* Strip */
+      .strip { gap: 1rem; padding: 12px 1.2rem; flex-wrap: wrap; justify-content: center; }
+
+      /* Sections */
+      section { padding: 2.5rem 1.2rem; }
+      .section-title { font-size: 28px; }
+      .section-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+
+      /* Category filters */
+      .category-filters { gap: 0.4rem; }
+      .cat-btn { padding: 7px 14px; font-size: 10px; }
+
+      /* Products grid */
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+      .product-img { height: 180px; }
+      .product-info { padding: 0.9rem; }
+      .product-name { font-size: 14px; }
+      .product-desc { font-size: 11px; }
+      .product-price { font-size: 13px; }
+      .add-btn { padding: 7px 10px; font-size: 10px; }
+
+      /* Features */
+      .features-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+      .feature { padding: 1.2rem 1rem; }
+
+      /* About & Contact */
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-img { height: 220px; }
+      .about h2, .contact h2 { font-size: 28px; }
+
+      /* Cart panel */
+      .cart-panel { width: 100%; }
+
+      /* Footer */
+      footer { flex-direction: column; text-align: center; padding: 2rem 1.2rem; gap: 1rem; }
+
+      /* WhatsApp float */
+      .wa-float { bottom: 1.2rem; right: 1.2rem; width: 50px; height: 50px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Popup Junio - Día del Padre -->
+<div class="popup-overlay" id="junioPopup">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup()">×</button>
+    <img class="popup-img" src="1780175796393_WhatsApp_Image_2026-05-30_at_3_53_08_PM__1_.jpeg" alt="Feliz Día del Padre"/>
+    <div class="popup-body">
+      <p>🎉 Durante <strong>todo el mes de junio</strong>, celebramos el Día del Padre con un descuento especial en <strong>toda la tienda</strong>.<br><br>
+      Todos los productos tienen <strong>10% de descuento</strong> — ya aplicado directo en los precios. ¡Aprovéchalo!</p>
+      <button class="popup-cta" onclick="closePopup()">Ver colección con descuento</button>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <div class="logo"><img src="logo.png" alt="Limpio & Luminoso"/></div>
+  <ul class="nav-links">
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div style="display:flex;gap:0.8rem;align-items:center;">
+    <button class="cart-btn" onclick="toggleCart()">
+      Carrito
+      <div class="cart-count" id="cartCount">0</div>
+    </button>
+    <button class="menu-btn" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="toggleMenu()">×</button>
+  <a href="#catalogo" onclick="toggleMenu()">Catálogo</a>
+  <a href="#nosotros" onclick="toggleMenu()">Nosotros</a>
+  <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+</div>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-tag">Ropa Original — Cali, Colombia</p>
+    <h1>Estilo que <em>brilla</em><br>en cada paso</h1>
+    <p>Tenis, camisas y ropa original seleccionada para quienes valoran la calidad y la distinción. Cada pieza, auténtica y garantizada.</p>
+    <div class="btn-row">
+      <a href="#catalogo" class="btn-dark">Ver colección</a>
+      <a href="#contacto" class="btn-light">Contáctanos</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="logo.png" alt="Limpio & Luminoso"/>
+  </div>
+</section>
+
+<div class="strip">
+  <span>100% Original</span><span class="dot">·</span>
+  <span>Envío a toda Colombia</span><span class="dot">·</span>
+  <span>Garantía de calidad</span><span class="dot">·</span>
+  <span>By: Joan Manuel</span>
+</div>
+
+<section id="catalogo">
+  <div class="section-header"><div>
+    <p class="section-label">Productos</p>
+    <h2 class="section-title">Nuestra colección</h2>
+  </div></div>
+  <div class="category-filters" id="categoryFilters"></div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<section style="background: var(--blue-light); padding: 4rem 3rem;">
+  <div class="section-header"><div>
+    <p class="section-label">¿Por qué elegirnos?</p>
+    <h2 class="section-title">Calidad que se nota</h2>
+  </div></div>
+  <div class="features-grid">
+    <div class="feature"><div class="feature-icon">✦</div><p class="feature-title">100% Original</p><p class="feature-desc">Todas nuestras prendas son auténticas, de marcas reconocidas y con garantía real.</p></div>
+    <div class="feature"><div class="feature-icon">◈</div><p class="feature-title">Alta calidad</p><p class="feature-desc">Seleccionamos cada producto con estrictos estándares para que dure y luzca siempre bien.</p></div>
+    <div class="feature"><div class="feature-icon">◎</div><p class="feature-title">Asesoría personal</p><p class="feature-desc">Te ayudamos a encontrar el look perfecto según tu estilo y presupuesto.</p></div>
+    <div class="feature"><div class="feature-icon">→</div><p class="feature-title">Envío rápido</p><p class="feature-desc">Despachamos a toda Colombia. Tu pedido llega en el menor tiempo posible.</p></div>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div class="about-grid">
+    <div class="about-img"><img src="logo.png" alt="Limpio & Luminoso"/></div>
+    <div class="about">
+      <p class="section-label">Nosotros</p>
+      <h2>Una tienda hecha con pasión por la moda</h2>
+      <p>En <strong>Limpio & Luminoso</strong> creemos que vestir bien no es un lujo, es una forma de expresarte. Por eso traemos ropa original y de calidad al alcance de todos en Cali.</p>
+      <p>Desde tenis hasta camisas y ropa de marca, cada prenda pasa por un proceso de selección riguroso para que siempre recibas lo mejor.</p>
+      <a href="#contacto" class="btn-dark" style="margin-top:1.5rem">Habla con nosotros</a>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" style="background: var(--blue-light);">
+  <div class="contact-grid">
+    <div class="contact">
+      <p class="section-label">Contacto</p>
+      <h2>¿Tienes alguna pregunta?</h2>
+      <p>Escríbenos por WhatsApp y con gusto te ayudamos a elegir tu próxima prenda favorita. Respondemos rápido.</p>
+      <a href="https://wa.me/573103764492?text=Hola,%20me%20interesa%20conocer%20más%20sobre%20sus%20productos%20de%20Limpio%20y%20Luminoso" target="_blank" class="whatsapp-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Escribir por WhatsApp
+      </a>
+    </div>
+    <div>
+      <ul class="info-list">
+        <li><span>Ubicación</span><span>Cali, Valle del Cauca, Colombia</span></li>
+        <li><span>WhatsApp</span><span>+57 310 376 4492</span></li>
+        <li><span>Horario</span><span>Lunes a sábado, 9am – 7pm</span></li>
+        <li><span>Envíos</span><span>A todo Colombia</span></li>
+        <li><span>Productos</span><span>Tenis, Camisas, Ropa Original</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo"><img src="logo.png" alt="Limpio & Luminoso"/></div>
+  <p class="footer-text">Cali, Colombia · By: Joan Manuel</p>
+  <p class="footer-text">© 2026 Todos los derechos reservados</p>
+</footer>
+
+<a class="wa-float" href="https://wa.me/573103764492?text=Hola,%20me%20interesa%20conocer%20sus%20productos" target="_blank">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Admin FAB (oculto) -->
+<button class="admin-fab" id="adminFab" onclick="openAdmin()" title="Admin" style="display:none">⚙</button>
+
+<!-- Admin overlay + panel -->
+<div class="admin-overlay" id="adminOverlay" onclick="closeAdmin()"></div>
+<div class="admin-panel" id="adminPanel">
+
+  <!-- LOGIN -->
+  <div class="admin-login" id="adminLogin">
+    <h2>Panel Admin</h2>
+    <p>Limpio &amp; Luminoso</p>
+    <div class="admin-field">
+      <label>Usuario</label>
+      <input type="text" id="adminUser" placeholder="usuario" autocomplete="off"/>
+    </div>
+    <div class="admin-field">
+      <label>Contraseña</label>
+      <input type="password" id="adminPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/>
+    </div>
+    <button class="admin-login-btn" onclick="doLogin()">Ingresar</button>
+    <p class="admin-error" id="adminError">Usuario o contrasena incorrectos</p>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="admin-content" id="adminContent" style="display:none">
+    <div class="admin-head">
+      <h2>Administrador</h2>
+      <div class="admin-head-actions">
+        <button class="admin-logout-btn" onclick="doLogout()">Cerrar sesion</button>
+        <button class="admin-close-btn" onclick="closeAdmin()">×</button>
+      </div>
+    </div>
+    <div class="admin-discount-bar">
+      <span>🏷 Descuento 10% — Junio</span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="discountToggle" onchange="toggleDiscount(this.checked)"/>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+    <div class="admin-products-list" id="adminProductsList"></div>
+  </div>
+
+</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h2>Tu carrito</h2>
+    <button class="close-btn" onclick="toggleCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty"><div class="big">🛍</div><p>Tu carrito está vacío</p></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">$0</span></div>
+    <button class="checkout-btn" onclick="checkoutWhatsApp()">Pedir por WhatsApp</button>
+  </div>
+</div>
+
+<script>
+  // Categorías disponibles (en orden de visualización)
+  const CATEGORIES = ['Todos', 'Camisetas', 'Jeans', 'Bermudas', 'Zapatos', 'Accesorios', 'Chanclas'];
+
+  const products = [
+    { id:1, img:'chanclas1.avif', cat:'Chanclas', name:'Nike New York Jets 2024', desc:'Chanclas de hombre originales Nike edición New York Jets 2024.', price:200000, tallas:['41'] },
+    { id:2, img:'bermuda.png', cat:'Bermudas', name:'Bermuda Negra', desc:'Bermuda negra.', price:180000, tallas:['30','32','34','36'] },
+    { id:3, img:'bermuda2.png', cat:'Bermudas', name:'Bermuda Estrella', desc:'Bermuda azul con estrellas bordadas.', price:180000, tallas:['32'] },
+    { id:4, img:'bermuda3.png', cat:'Bermudas', name:'Bermuda Brillante', desc:'Bermuda azul con brillos.', price:190000, tallas:['30'] },
+    { id:5, img:'bermuda4.png', cat:'Bermudas', name:'Bermuda Azul', desc:'Bermuda azul rota con parches.', price:180000, tallas:['32','36'] },
+    { id:6, img:'bermuda5.png', cat:'Bermudas', name:'Bermuda Gris', desc:'Bermuda gris estilo vintage, acabado desgastado.', price:150000, tallas:['30','34','36'] },
+    { id:7, img:'bermuda6.png', cat:'Bermudas', name:'Bermuda Azul Piedras', desc:'Bermuda azul con piedras multicolor.', price:180000, tallas:['32'] },
+    { id:8, img:'camiseta.png', cat:'Camisetas', name:'Camiseta Negra Oversize #93', desc:'Camiseta negra oversize con estampado #93.', price:130000, tallas:['S'] },
+    { id:11, img:'1780176407492_bermuda9.jpeg', cat:'Bermudas', name:'Short Black Denim', desc:'Bermuda negra denim con acabado desgastado en el ruedo, corte recto.', price:220000, tallas:['38'] },
+  ];
+
+  let cart = [];
+  let activeFilter = 'Todos';
+
+  function fmt(n) { return '$' + n.toLocaleString('es-CO'); }
+
+  function renderFilters() {
+    const counts = {};
+    products.forEach(p => { counts[p.cat] = (counts[p.cat] || 0) + 1; });
+    const total = products.length;
+    document.getElementById('categoryFilters').innerHTML = CATEGORIES
+      .filter(c => c === 'Todos' || counts[c])
+      .map(c => {
+        const count = c === 'Todos' ? total : (counts[c] || 0);
+        return `<button class="cat-btn ${activeFilter === c ? 'active' : ''}" onclick="filterBy('${c}')">
+          ${c}<span class="cat-count">(${count})</span>
+        </button>`;
+      }).join('');
+  }
+
+  function filterBy(cat) {
+    activeFilter = cat;
+    renderFilters();
+    renderProducts();
+  }
+
+  function selectSize(productId, talla, btn) {
+    document.querySelectorAll(`.size-btn[data-pid="${productId}"]`).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  function removeFromCart(id, talla) { cart = cart.filter(i => !(i.id === id && i.talla === talla)); updateCart(); }
+  function updateCart() {
+    const count = cart.reduce((s,i) => s+i.qty, 0);
+    const total = cart.reduce((s,i) => s+i.price*i.qty, 0);
+    const ce = document.getElementById('cartCount');
+    ce.textContent = count; ce.style.display = count > 0 ? 'flex' : 'none';
+    document.getElementById('cartTotal').textContent = fmt(total);
+    const fe = document.getElementById('cartFooter');
+    if (cart.length === 0) {
+      document.getElementById('cartItems').innerHTML = '<div class="cart-empty"><div class="big">🛍</div><p>Tu carrito está vacío</p></div>';
+      fe.style.display = 'none';
+    } else {
+      document.getElementById('cartItems').innerHTML = cart.map(i => `
+        <div class="cart-item">
+          <div class="cart-item-emoji">${i.img ? `<img src="${i.img}" alt="${i.name}" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">` : ''}</div>
+          <div class="cart-item-info">
+            <p class="cart-item-name">${i.name} × ${i.qty}</p>
+            <p class="cart-item-price">Talla: ${i.talla} · ${fmt(i.price*i.qty)}</p>
+          </div>
+          <button class="cart-item-remove" onclick="removeFromCart(${i.id}, '${i.talla}')">×</button>
+        </div>`).join('');
+      fe.style.display = 'block';
+    }
+  }
+  function toggleCart() {
+    document.getElementById('cartPanel').classList.toggle('open');
+    document.getElementById('cartOverlay').classList.toggle('open');
+  }
+  function openCart() {
+    document.getElementById('cartPanel').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+  }
+  function checkoutWhatsApp() {
+    if (!cart.length) return;
+    const total = cart.reduce((s,i) => s+i.price*i.qty, 0);
+    let msg = '🛍 *Nuevo pedido - Limpio %26 Luminoso*%0A%0A';
+    cart.forEach(i => {
+      msg += `▪ *${i.name}*%0A`;
+      msg += `   Talla: ${i.talla}%0A`;
+      msg += `   Cantidad: ${i.qty}%0A`;
+      msg += `   Precio unitario: ${fmt(i.price)}%0A`;
+      msg += `   Subtotal: ${fmt(i.price*i.qty)}%0A%0A`;
+    });
+    msg += `💰 *Total: ${fmt(total)}*%0A%0A¿Me pueden confirmar disponibilidad?`;
+    window.open(`https://wa.me/573103764492?text=${msg}`, '_blank');
+  }
+
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // ── Descuento Junio ──────────────────────────────────────────
+  const DISCOUNT_RATE = 0.10;
+  let discountActive = false;
+
+  // Activar automáticamente si es junio
+  const nowMonth = new Date().getMonth(); // 0=enero … 5=junio
+  if (nowMonth === 5) {
+    discountActive = true;
+  }
+
+  // Estado de disponibilidad: { [id]: true/false }
+  let availability = {};
+  products.forEach(p => { availability[p.id] = true; });
+
+  function effectivePrice(p) {
+    return discountActive ? Math.round(p.price * (1 - DISCOUNT_RATE)) : p.price;
+  }
+
+  // Parchear fmt para precios con descuento en tarjeta
+  function priceHTML(p) {
+    if (discountActive) {
+      return `<span class="price-original">${fmt(p.price)}</span><span class="product-price">${fmt(effectivePrice(p))}</span><span class="discount-badge">-10%</span>`;
+    }
+    return `<span class="product-price">${fmt(p.price)}</span>`;
+  }
+
+  // ── Render productos (sobrescribe la anterior) ────────────────
+  function renderProducts() {
+    const filtered = (activeFilter === 'Todos'
+      ? products
+      : products.filter(p => p.cat === activeFilter)
+    ).filter(p => availability[p.id] !== false || true); // mostramos todos, pero marcamos agotados
+
+    if (filtered.length === 0) {
+      document.getElementById('productsGrid').innerHTML = `
+        <div style="grid-column:1/-1;text-align:center;padding:4rem 1rem;color:var(--gray);">
+          <div style="font-size:48px;margin-bottom:1rem;">📦</div>
+          <p style="font-size:14px;">Próximamente productos en esta categoría</p>
+        </div>`;
+      return;
+    }
+
+    document.getElementById('productsGrid').innerHTML = filtered.map(p => {
+      const avail = availability[p.id] !== false;
+      const tallasHTML = p.tallas && p.tallas.length > 1
+        ? `<div class="size-label">Talla</div>
+           <div class="size-selector">
+             ${p.tallas.map(t => `<button class="size-btn" data-pid="${p.id}" data-talla="${t}" onclick="selectSize(${p.id}, '${t}', this)">${t}</button>`).join('')}
+           </div>`
+        : `<div class="size-label">Talla: <strong>${p.tallas ? p.tallas[0] : '-'}</strong></div>`;
+
+      return `
+      <div class="product-card${avail ? '' : ' soldout'}" style="position:relative;">
+        ${avail ? '' : '<span class="soldout-badge">Agotado</span>'}
+        <div class="product-img">${p.img ? `<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">` : ''}</div>
+        <div class="product-info">
+          <p class="product-cat">${p.cat}</p>
+          <p class="product-name">${p.name}</p>
+          <p class="product-desc">${p.desc}</p>
+          ${tallasHTML}
+          <div class="product-footer" style="flex-wrap:wrap;gap:6px;">
+            <span>${priceHTML(p)}</span>
+            <button class="add-btn" onclick="addToCart(${p.id})">+ Agregar</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // ── Carrito: usar precio efectivo ───────────────────────────
+  function addToCart(id) {
+    const p = products.find(p => p.id === id);
+    let talla = null;
+    if (p.tallas && p.tallas.length === 1) {
+      talla = p.tallas[0];
+    } else {
+      const selectedBtn = document.querySelector(`.size-btn[data-pid="${id}"].selected`);
+      if (!selectedBtn) {
+        const selector = document.querySelector(`.size-btn[data-pid="${id}"]`);
+        if (selector) {
+          selector.closest('.size-selector').style.outline = '2px solid var(--red)';
+          selector.closest('.size-selector').style.borderRadius = '2px';
+          setTimeout(() => { selector.closest('.size-selector').style.outline = 'none'; }, 1500);
+        }
+        alert('Por favor selecciona una talla');
+        return;
+      }
+      talla = selectedBtn.dataset.talla;
+    }
+    const price = effectivePrice(p);
+    const e = cart.find(i => i.id === id && i.talla === talla);
+    if (e) e.qty++;
+    else cart.push({...p, talla, qty: 1, price});
+    updateCart();
+    openCart();
+  }
+
+  // ── Admin: login / logout ─────────────────────────────────
+  let adminLoggedIn = false;
+
+  function openAdmin() {
+    document.getElementById('adminPanel').classList.add('open');
+    document.getElementById('adminOverlay').classList.add('open');
+    if (adminLoggedIn) renderAdminProducts();
+  }
+  function closeAdmin() {
+    document.getElementById('adminPanel').classList.remove('open');
+    document.getElementById('adminOverlay').classList.remove('open');
+  }
+  function doLogin() {
+    const u = document.getElementById('adminUser').value.trim();
+    const p = document.getElementById('adminPass').value;
+    if (u === 'admin' && p === '2414815') {
+      adminLoggedIn = true;
+      document.getElementById('adminLogin').style.display = 'none';
+      document.getElementById('adminContent').style.display = 'flex';
+      document.getElementById('discountToggle').checked = discountActive;
+      renderAdminProducts();
+    } else {
+      document.getElementById('adminError').style.display = 'block';
+      document.getElementById('adminPass').value = '';
+    }
+  }
+  function doLogout() {
+    adminLoggedIn = false;
+    document.getElementById('adminContent').style.display = 'none';
+    document.getElementById('adminLogin').style.display = 'flex';
+    document.getElementById('adminUser').value = '';
+    document.getElementById('adminPass').value = '';
+    document.getElementById('adminError').style.display = 'none';
+  }
+
+  // ── Admin: toggle descuento ───────────────────────────────
+  function toggleDiscount(val) {
+    discountActive = val;
+    renderProducts();
+    renderAdminProducts();
+  }
+
+  // ── Admin: toggle disponibilidad ─────────────────────────
+  function toggleAvailability(id, val) {
+    availability[id] = val;
+    renderProducts();
+    // actualizar label
+    const lbl = document.getElementById('avlbl-' + id);
+    if (lbl) {
+      lbl.textContent = val ? 'Disponible' : 'Agotado';
+      lbl.className = 'avail-label ' + (val ? 'on' : 'off');
+    }
+  }
+
+  function renderAdminProducts() {
+    document.getElementById('adminProductsList').innerHTML = products.map(p => {
+      const avail = availability[p.id] !== false;
+      return `
+      <div class="admin-product-row">
+        <img class="admin-prod-img" src="${p.img || 'logo.png'}" alt="${p.name}"/>
+        <div class="admin-prod-info">
+          <p class="admin-prod-name">${p.name}</p>
+          <p class="admin-prod-price">${fmt(p.price)}${discountActive ? ' → ' + fmt(effectivePrice(p)) : ''}</p>
+        </div>
+        <div class="avail-toggle">
+          <span id="avlbl-${p.id}" class="avail-label ${avail ? 'on' : 'off'}">${avail ? 'Disponible' : 'Agotado'}</span>
+          <label class="toggle-switch">
+            <input type="checkbox" ${avail ? 'checked' : ''} onchange="toggleAvailability(${p.id}, this.checked)"/>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // ── Popup Junio ──────────────────────────────────────────
+  function closePopup() {
+    document.getElementById('junioPopup').style.display = 'none';
+  }
+  // Solo mostrar en junio
+  if (new Date().getMonth() !== 5) {
+    document.getElementById('junioPopup').style.display = 'none';
+  }
+
+  // ── Activar admin con 5 taps en el logo ──────────────────
+  let logoTaps = 0, logoTimer = null;
+  document.querySelector('.logo').addEventListener('click', () => {
+    logoTaps++;
+    clearTimeout(logoTimer);
+    if (logoTaps >= 5) {
+      logoTaps = 0;
+      document.getElementById('adminFab').style.display = 'flex';
+      openAdmin();
+    } else {
+      logoTimer = setTimeout(() => { logoTaps = 0; }, 2000);
+    }
+  });
+
+  // ── Init ─────────────────────────────────────────────────
+  renderFilters();
+  renderProducts();
+
+  // Inicializar estado del toggle de descuento si ya está activo
+  // (se sincronizará al abrir el panel)
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('service-worker.js');
+    });
+  }
+</script>
+</body>
+</html>
